@@ -1,62 +1,38 @@
 import React from 'react';
-import { Clock, Utensils, Shield, Phone } from 'lucide-react';
-import productImage from '../assets/Diabosanjivani.png';
+import productImage from '../assets/Diabosanjivani.png';  
 
 const UsageInstructions = () => {
   const instructions = [
-    {
-      icon: Utensils,
-      number: '1',
-      text: 'भोजन के साथ प्रतिदिन 2 बार 1 कैप्सूल लें।'
-    },
-    {
-      icon: Clock,
-      number: '2',
-      text: 'प्रवेश का अनुशंसित कोर्स 30 दिन का है।'
-    },
-    {
-      icon: Shield,
-      number: '3',
-      text: 'अन्य दवाओं के साथ संयुक्त उपयोग के लिए कोई मतभेद नहीं हैं।'
-    }
+    'भोजन के साथ प्रतिदिन 2 बार 1 कैप्सूल लें।',
+    'प्रवेश का अनुशंसित कोर्स 30 दिन का है।',
+    'अन्य दवाओं के साथ संयुक्त उपयोग के लिए कोई मतभेद नहीं हैं।'
   ];
 
   return (
-    <section className="py-16 md:py-20 bg-white">
+    <section className="py-12 md:py-16 bg-gray-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Instructions */}
+          {/* Left Content */}
           <div>
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-8">
+            <h2 className="text-2xl md:text-3xl font-bold text-indigo-900 mb-8">
               Diabosanjivani कैसे लें
             </h2>
 
             <div className="space-y-6 mb-8">
-              {instructions.map((instruction, index) => {
-                const IconComponent = instruction.icon;
-                return (
-                  <div key={index} className="flex items-start gap-4">
-                    <div className="bg-blue-100 p-3 rounded-full flex-shrink-0">
-                      <IconComponent className="text-blue-600" size={24} />
-                    </div>
-                    <div className="flex-1">
-                      <div className="flex items-center gap-3 mb-2">
-                        <span className="bg-blue-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold">
-                          {instruction.number}
-                        </span>
-                        <p className="text-lg text-gray-800 font-semibold">चरण {instruction.number}</p>
-                      </div>
-                      <p className="text-gray-700 leading-relaxed pl-9">
-                        {instruction.text}
-                      </p>
-                    </div>
+              {instructions.map((instruction, index) => (
+                <div key={index} className="flex items-start gap-4">
+                  <div className="w-8 h-8 bg-indigo-900 text-white rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0">
+                    {index + 1}
                   </div>
-                );
-              })}
+                  <p className="text-gray-700 leading-relaxed pt-1">
+                    {instruction}
+                  </p>
+                </div>
+              ))}
             </div>
 
             {/* Important Note */}
-            <div className="bg-yellow-50 border-l-4 border-yellow-400 p-6 mb-8">
+            <div className="bg-yellow-50 border-l-4 border-yellow-400 p-6">
               <h3 className="text-xl font-bold text-yellow-800 mb-3">
                 कृपया ध्यान दें!
               </h3>
@@ -66,39 +42,26 @@ const UsageInstructions = () => {
                 हमारे सलाहकार आपको सही थेरेपी ढूंढने में मदद करने में प्रसन्न होंगे।
               </p>
               
-              <button className="bg-yellow-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-yellow-700 transition-colors duration-300 flex items-center gap-2">
-                <Phone size={18} />
+              <button className="bg-yellow-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-yellow-700 transition-colors duration-300">
                 एक कॉल का अनुरोध करें
               </button>
             </div>
           </div>
 
-          {/* Product Image */}
+          {/* Right - Product Image */}
           <div className="flex justify-center">
-            <div className="relative">
-              <div className="w-92 h-104 bg-gradient-to-b from-blue-100 to-green-100 rounded-3xl flex items-center justify-center shadow-2xl">
-                <div className="text-center">
-                  <div className="w-72 h-90 bg-gradient-to-b from-amber-200 to-amber-300 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
-                  <div className="w-700 h-700 md:w-90 md:h-90 rounded-full flex items-center justify-center mx-auto mb-4 animate-pulse-slow hover:animate-spin-slow transition-all duration-500 overflow-hidden">
-                      <img 
-                         src={productImage} 
-                         alt="Diabosanjivani Product" 
-                       className="w-full h-full object-cover rounded-full hover:scale-105 transition-transform duration-500" 
-                       />
-                     </div>
-                  </div>
-                  <p className="text-gray-700 font-bold text-xl mb-2">Diabosanjivani</p>
-                  <p className="text-gray-600">प्राकृतिक कैप्सूल</p>
-                  <p className="text-sm text-gray-500 mt-2">60 कैप्सूल</p>
-                </div>
-              </div>
-
-              {/* Usage indicators */}
-              <div className="absolute -top-4 -left-4 bg-green-500 text-white px-3 py-2 rounded-full font-semibold text-sm">
-                दिन में 2 बार
-              </div>
-              <div className="absolute -bottom-4 -right-4 bg-blue-500 text-white px-3 py-2 rounded-full font-semibold text-sm">
-                30 दिन कोर्स
+            <div className="w-full max-w-sm">
+              {/* Product Bottle Placeholder */}
+              <div className="w-full h-96 bg-white rounded-2xl flex items-center justify-center shadow-lg">
+              <div className="w-48 h-96 md:w-56 md:h-96 flex items-center justify-center ">
+                <div className="w-48 h-64 md:w-56 md:h-96 flex items-center justify-center">
+                <img 
+                src={productImage} 
+                alt="Diabosanjivani Product" 
+                className="w-full h-auto object-contain hover:scale-105 transition-transform duration-500" 
+              />
+            </div>
+            </div>
               </div>
             </div>
           </div>

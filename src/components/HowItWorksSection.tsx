@@ -1,113 +1,187 @@
+// import React from 'react';
+// import productImage from '../assets/Diabosanjivani.png';
+
+// const HowItWorksSection = () => {
+//   const weeks = [
+//     {
+//       week: 1,
+//       title: 'सप्ताह 1',
+//       description: 'रक्त को साफ करने और ग्लूकोज के स्तर को कम करने की प्रक्रिया शुरू होती है। प्यास, बार-बार पेशाब आना और नींद धीरे-धीरे सामान्य हो जाती है।'
+//     },
+//     {
+//       week: 2,
+//       title: 'सप्ताह 2',
+//       description: 'इंसुलिन के प्रति अग्न्याशय का चयापचय और संवेदनशीलता सामान्य हो जाती है। शरीर में उपयोगी विटामिन और सूक्ष्म तत्वों की कमी पूरी हो जाती है।'
+//     },
+//     {
+//       week: 3,
+//       title: 'सप्ताह 3',
+//       description: 'ग्लूकोज संश्लेषण में अवरोध होता है और आंत से रक्त में इसके अवशोषण में कमी आती है। यह इंसुलिन स्राव को उत्तेजित करता है और ऊतक इंसुलिन प्रतिरोध को कम करता है।'
+//     },
+//     {
+//       week: 4,
+//       title: 'सप्ताह 4',
+//       description: 'रक्त शर्करा का स्तर सामान्य हो जाता है, बिना किसी उछाल के स्थिर अवस्था में पहुंच जाता है। इससे भविष्य में हाइपरग्लेसेमिया का खतरा कम हो जाता है।'
+//     }
+//   ];
+
+//   return (
+//     <section className="py-12 md:py-16 bg-white">
+//       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+//         <div className="text-center mb-12">
+//           <h2 className="text-2xl md:text-3xl font-bold text-indigo-900 mb-6">
+//             Diabosanjivani कैसे काम करता है
+//           </h2>
+//           <p className="text-gray-700 max-w-4xl mx-auto mb-8 leading-relaxed">
+//             डायबिटीज के लिए पारंपरिक फार्मास्युटिकल दवाओं के हालिया अध्ययनों से पता चला है कि 
+//             उनमें शामिल सक्रिय पदार्थ आंतरिक अंगों: यकृत, हृदय, गुर्दे को गंभीर नुकसान पहुंचा सकते हैं।
+//           </p>
+          
+//           {/* Product Image Placeholder */}
+//           <div className="inline-block">
+//             <div className="w-24 h-32 bg-gradient-to-b from-gray-300 to-gray-400 rounded-xl flex items-center justify-center shadow-lg">
+//               <div className="text-center text-gray-600">
+//               <div className="w-70 h-70 md:w-70 md:h-70 rounded-full flex items-center justify-center mx-auto mb-4 animate-pulse-slow hover:animate-spin-slow transition-all duration-200 overflow-hidden">
+//                       <img 
+//                          src={productImage} 
+//                          alt="Diabosanjivani Product" 
+//                        className="w-full h-full object-cover rounded-full hover:scale-105 transition-transform duration-500" 
+//                        />
+//                 </div>
+//             </div>
+//           </div>
+//         </div>
+
+//         {/* Timeline */}
+//         <div className="space-y-8">
+//           {weeks.map((week, index) => (
+//             <div key={week.week} className="flex items-start gap-6">
+//               <div className="flex-shrink-0">
+//                 <div className="w-12 h-12 bg-indigo-900 text-white rounded-full flex items-center justify-center font-bold">
+//                   {week.week}
+//                 </div>
+//               </div>
+//               <div className="flex-1">
+//                 <h3 className="text-xl font-bold text-indigo-900 mb-2">
+//                   {week.title}:
+//                 </h3>
+//                 <p className="text-gray-700 leading-relaxed">
+//                   {week.description}
+//                 </p>
+//               </div>
+//             </div>
+//           ))}
+//         </div>
+//       </div>
+//     </div>
+//     </section>
+//   );
+// };
+
+// export default HowItWorksSection;
+
 import React from 'react';
-import { Calendar, CheckCircle } from 'lucide-react';
 import productImage from '../assets/Diabosanjivani.png';
 
 const HowItWorksSection = () => {
   const weeks = [
     {
       week: 1,
-      title: 'सप्ताह 1',
+      title: 'सप्ताह 1:',
       description: 'रक्त को साफ करने और ग्लूकोज के स्तर को कम करने की प्रक्रिया शुरू होती है। प्यास, बार-बार पेशाब आना और नींद धीरे-धीरे सामान्य हो जाती है।',
-      color: 'from-blue-500 to-blue-600'
+      color: 'text-red-500'
     },
     {
       week: 2,
-      title: 'सप्ताह 2',
+      title: 'सप्ताह 2:',
       description: 'इंसुलिन के प्रति अग्न्याशय का चयापचय और संवेदनशीलता सामान्य हो जाती है। शरीर में उपयोगी विटामिन और सूक्ष्म तत्वों की कमी पूरी हो जाती है।',
-      color: 'from-green-500 to-green-600'
+      color: 'text-orange-500'
     },
     {
       week: 3,
-      title: 'सप्ताह 3',
+      title: 'सप्ताह 3:',
       description: 'ग्लूकोज संश्लेषण में अवरोध होता है और आंत से रक्त में इसके अवशोषण में कमी आती है। यह इंसुलिन स्राव को उत्तेजित करता है और ऊतक इंसुलिन प्रतिरोध को कम करता है।',
-      color: 'from-purple-500 to-purple-600'
+      color: 'text-yellow-500'
     },
     {
       week: 4,
-      title: 'सप्ताह 4',
+      title: 'सप्ताह 4:',
       description: 'रक्त शर्करा का स्तर सामान्य हो जाता है, बिना किसी उछाल के स्थिर अवस्था में पहुंच जाता है। इससे भविष्य में हाइपरग्लेसेमिया का खतरा कम हो जाता है।',
-      color: 'from-orange-500 to-red-500'
+      color: 'text-green-500'
     }
   ];
 
   return (
-    <section className="py-16 md:py-20 bg-gray-50">
+    <section className="py-12 md:py-16 bg-gradient-to-br from-purple-900 to-indigo-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+        <div className="text-center mb-12">
+          <h2 className="text-2xl md:text-3xl font-bold text-white mb-6">
             Diabosanjivani कैसे काम करता है
           </h2>
-          <p className="text-lg text-gray-700 max-w-3xl mx-auto mb-8">
+          <p className="text-white/80 max-w-4xl mx-auto mb-8 leading-relaxed">
             डायबिटीज के लिए पारंपरिक फार्मास्युटिकल दवाओं के हालिया अध्ययनों से पता चला है कि 
             उनमें शामिल सक्रिय पदार्थ आंतरिक अंगों: यकृत, हृदय, गुर्दे को गंभीर नुकसान पहुंचा सकते हैं।
           </p>
           
-          {/* Product Image Placeholder */}
-          <div className="inline-block">
-            <div className="w-32 h-40 bg-gradient-to-b from-amber-200 to-amber-300 rounded-2xl flex items-center justify-center shadow-lg">
-            <div className="w-70 h-70 md:w-70 md:h-70 rounded-full flex items-center justify-center mx-auto mb-4 animate-pulse-slow hover:animate-spin-slow transition-all duration-200 overflow-hidden">
-                      <img 
-                         src={productImage} 
-                         alt="Diabosanjivani Product" 
-                       className="w-full h-full object-cover rounded-full hover:scale-105 transition-transform duration-500" 
-                       />
-                     </div>
+          {/* Product Image - Big without background */}
+          <div className="inline-block mb-8">
+            <div className="w-48 h-48 md:w-64 md:h-64 flex items-center justify-center">
+              <img 
+                src={productImage} 
+                alt="Diabosanjivani Product" 
+                className="w-full h-full object-contain" 
+              />
             </div>
           </div>
         </div>
 
-        {/* Timeline */}
-        <div className="relative">
-          {/* Connecting line - hidden on mobile */}
-          <div className="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-1 bg-gray-300 h-full"></div>
+        {/* Timeline with Arrow */}
+        <div className="relative max-w-2xl mx-auto">
+          {/* Vertical Line */}
+          <div className="absolute left-8 top-0 bottom-0 w-1 bg-gradient-to-b from-red-500 via-orange-500 via-yellow-500 to-green-500"></div>
           
-          <div className="space-y-8 md:space-y-16">
-            {weeks.map((week, index) => (
-              <div key={week.week} className={`flex items-center ${
-                index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'
-              }`}>
-                {/* Content */}
-                <div className={`w-full md:w-5/12 ${
-                  index % 2 === 0 ? 'md:pr-8' : 'md:pl-8'
-                }`}>
-                  <div className="bg-white p-6 md:p-8 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300">
-                    <div className={`inline-block bg-gradient-to-r ${week.color} text-white px-4 py-2 rounded-full font-bold text-sm mb-4`}>
-                      {week.title}
-                    </div>
-                    <p className="text-gray-700 leading-relaxed text-lg">
-                      {week.description}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Timeline dot */}
-                <div className="hidden md:flex w-2/12 justify-center">
-                  <div className={`w-12 h-12 bg-gradient-to-r ${week.color} rounded-full flex items-center justify-center shadow-lg z-10`}>
-                    <CheckCircle className="text-white" size={20} />
-                  </div>
-                </div>
-
-                {/* Mobile timeline indicator */}
-                <div className="md:hidden absolute left-4 top-4">
-                  <div className={`w-8 h-8 bg-gradient-to-r ${week.color} rounded-full flex items-center justify-center shadow-lg`}>
-                    <span className="text-white font-bold text-sm">{week.week}</span>
-                  </div>
-                </div>
-
-                {/* Spacer for opposite side on desktop */}
-                <div className="hidden md:block w-5/12"></div>
+          {weeks.map((week, index) => (
+            <div key={week.week} className="relative flex items-start mb-12">
+              {/* Circle on the line */}
+              <div className="absolute left-6 w-6 h-6 rounded-full bg-indigo-900 border-4 border-white z-10 flex items-center justify-center">
+        <div className={`w-4 h-4 rounded-full ${week.color.replace('text-', 'bg-')}`}></div>
+      </div>
+              
+              {/* Content */}
+              <div className="ml-20 text-left">
+                <h3 className={`text-2xl font-bold mb-3 ${week.color}`}>
+                  {week.title}
+                </h3>
+                <p className="text-white/90 leading-relaxed text-lg">
+                  {week.description}
+                </p>
               </div>
-            ))}
+            </div>
+          ))}
+          
+          {/* Down Arrow at the end */}
+          {/* <div className="absolute left-4 -bottom-6 w-8 h-8 flex items-center justify-center">
+            <svg className="w-8 h-8 text-green-500" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
           </div>
-        </div>
+          
+          <div className="absolute left-2 -bottom-2 w-12 h-12 flex items-center justify-center">
+            <svg className="w-12 h-12 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+            </svg>
+          </div> */}
+          <div className="absolute left-4 -bottom-6 w-8 h-8 flex items-center justify-center">
+    <svg className="w-8 h-8 text-green-500" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+    </svg>
+  </div>
 
-        {/* Bottom CTA */}
-        <div className="text-center mt-16">
-          <div className="bg-green-100 border border-green-200 p-6 rounded-xl max-w-4xl mx-auto">
-            <p className="text-green-800 font-semibold text-lg">
-              ✅ प्राकृतिक तरीके से 4 सप्ताह में डायबिटीज को नियंत्रित करें
-            </p>
-          </div>
+  <div className="absolute left-2 -bottom-2 w-12 h-12 flex items-center justify-center">
+    <svg className="w-12 h-12 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+    </svg>
+  </div>
         </div>
       </div>
     </section>
@@ -115,3 +189,4 @@ const HowItWorksSection = () => {
 };
 
 export default HowItWorksSection;
+

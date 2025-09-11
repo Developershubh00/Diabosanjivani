@@ -1,6 +1,162 @@
+// import React, { useState } from 'react';
+// import productImage from '../assets/Diabosanjivani.png';
+// import Baba from '../assets/baba.png';
+// const OrderForm = () => {
+//   const [formData, setFormData] = useState({
+//     name: '',
+//     phone: '',
+//     address: ''
+//   });
+
+//   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+//     const { name, value } = e.target;
+//     setFormData(prev => ({
+//       ...prev,
+//       [name]: value
+//     }));
+//   };
+
+//   const handleSubmit = (e: React.FormEvent) => {
+//     e.preventDefault();
+//     alert('ऑर्डर सफलतापूर्वक भेजा गया! हमारा प्रतिनिधि जल्द ही संपर्क करेगा।');
+//     setFormData({ name: '', phone: '', address: '' });
+//   };
+
+//   return (
+//     <section id="order" className="bg-white text-white">
+//       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+//         <div className="grid lg:grid-cols-2 gap-8 items-center">
+//           {/* Left Content */}
+//           <div className="py-12 md:py-16">
+//           <div className="flex flex-col md:flex-row items-center gap-8 mb-8">
+//               {/* Product Image */}
+//               <div className="w-48 h-64 md:w-56 md:h-72 flex items-center justify-center">
+//                       <img 
+//                          src={productImage} 
+//                          alt="Diabosanjivani Product" 
+//                        className="w-full h-full object-cover rounded-full hover:scale-105 transition-transform duration-500" 
+//                        />
+                    
+
+//                      {/* Text Content */}
+//                   <h2 className="text-2xl md:text-3xl text-indigo-900 font-bold text-center md:text-left">
+//                      रक्त शर्करा नियंत्रण के <br />
+//                      लिए <span className="text-yellow-400">№1</span>
+//                   </h2>
+//                 </div>
+//               </div>
+
+//             <div className="space-y-6 text-lg">
+//               <div>
+//                 <h3 className="font-bold indigo-100 mb-2">(1) बस प्रयास करें</h3>
+//                 <p className="text-gray-200 text-indigo-900 ">
+//                   मुझसे अक्सर पूछा जाता है: यदि रक्त में शर्करा का स्तर कम न हो या बढ़ने लगे तो क्या होगा?
+//                 </p>
+//               </div>
+
+//               <div>
+//                 <h3 className="font-bold mb-2 text-indigo-900">(2) मैं Diabosanjivani की अनुशंसा करता हूं</h3>
+//                 <p className="text-gray-200 text-indigo-900">
+//                   जिसने हजारों लोगों को उनके शर्करा स्तर को सुरक्षित रूप से कम करने और उनके चयापचय में सुधार करने में मदद की है। तेज़, आसान, घर पर।
+//                 </p>
+//               </div>
+
+//               <div>
+//                 <h3 className="font-bold mb-2 text-indigo-900">(3) प्रभावी परिणाम</h3>
+//                 <p className="text-gray-200 text-indigo-900">
+//                   शुगर में सहज कमी के अलावा, यह उपाय अग्न्याशय को सहायता प्रदान करता है, रक्त वाहिकाओं को मजबूत करने में मदद करता है।
+//                 </p>
+//               </div>
+
+//               <div>
+//                 <h3 className="font-bold mb-2 text-indigo-900">(4) पूर्ण जीवन</h3>
+//                 <p className="text-gray-200 text-indigo-900 ">
+//                   Diabosanjivani आज़माएं और देखें कि यह कितना प्रभावी है। यह आपका समर्थन हो सकता है!
+//                 </p>
+//               </div>
+
+//               <div className="pt-4">
+//                 <p className="font-bold text-xl text-indigo-900">Raju Mahmood Khurana,</p>
+//                 <p className="text-gray-300 text-indigo-900">एंडोक्रिनोलॉजी में विशेषज्ञ</p>
+//               </div>
+//             </div>
+//           </div>
+
+//           {/* Right - Doctor Image */}
+//           <div className="py-12 md:py-16 flex justify-center">
+//             <div className="w-full max-w-md">
+//               {/* Doctor Image Placeholder */}
+//               <div className="w-full h-96 md:h-[500px]  flex items-center justify-center shadow-lg">
+//               <div className="w-full h-full">
+//                       <img 
+//                          src={Baba} 
+//                          alt="Diabosanjivani Product" 
+//                        className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-500" 
+//                        />
+//                      </div>
+//               </div>
+//             </div>
+//           </div>
+//         </div>
+
+//         {/* Bottom Form Section */}
+//         <div className="pb-8">
+//           <div className="bg-indigo-800 rounded-2xl p-6 md:p-8">
+//             <div className="grid md:grid-cols-5 gap-4 items-center">
+//               <div className="md:col-span-1 text-center">
+//                 <div className="text-3xl font-bold text-yellow-400">1499 ₹</div>
+//                 <div className="text-sm text-red-400 font-semibold">79% छूट</div>
+//               </div>
+              
+//               <form onSubmit={handleSubmit} className="md:col-span-4 grid md:grid-cols-4 gap-4">
+//                 <input
+//                   type="text"
+//                   name="name"
+//                   value={formData.name}
+//                   onChange={handleChange}
+//                   placeholder="अप का नाम"
+//                   className="px-4 py-3 rounded-full text-gray-900 placeholder-gray-500"
+//                   required
+//                 />
+//                 <input
+//                   type="tel"
+//                   name="phone"
+//                   value={formData.phone}
+//                   onChange={handleChange}
+//                   placeholder="आपका फोन नंबर"
+//                   className="px-4 py-3 rounded-full text-gray-900 placeholder-gray-500"
+//                   required
+//                 />
+//                 <input
+//                   type="text"
+//                   name="address"
+//                   value={formData.address}
+//                   onChange={handleChange}
+//                   placeholder="पूरा पता"
+//                   className="px-4 py-3 rounded-full text-gray-900 placeholder-gray-500"
+//                   required
+//                 />
+//                 <button
+//                   type="submit"
+//                   className="bg-red-600 text-white px-6 py-3 rounded-full font-bold hover:bg-red-700 transition-colors duration-300"
+//                 >
+//                   अब ऑर्डर दें →
+//                 </button>
+//               </form>
+//             </div>
+//           </div>
+//         </div>
+//       </div>
+//     </section>
+//   );
+// };
+
+// export default OrderForm;
+
 import React, { useState } from 'react';
-import { Phone, MapPin, User, ShoppingCart, Award } from 'lucide-react';
-import OwnerImage from '../assets/faq.jpg';
+
+import productImage from '../assets/Diabosanjivani.png';
+import Baba from '../assets/baba.png';  
 
 const OrderForm = () => {
   const [formData, setFormData] = useState({
@@ -9,213 +165,149 @@ const OrderForm = () => {
     address: ''
   });
 
-  const [errors, setErrors] = useState<{[key: string]: string}>({});
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData(prev => ({
       ...prev,
       [name]: value
     }));
-    // Clear error when user starts typing
-    if (errors[name]) {
-      setErrors(prev => ({
-        ...prev,
-        [name]: ''
-      }));
-    }
   };
 
-  const validateForm = () => {
-    const newErrors: {[key: string]: string} = {};
-
-    if (!formData.name.trim()) {
-      newErrors.name = 'नाम आवश्यक है';
-    }
-
-    if (!formData.phone.trim()) {
-      newErrors.phone = 'फोन नंबर आवश्यक है';
-    } else if (!/^\d{10}$/.test(formData.phone.replace(/\D/g, ''))) {
-      newErrors.phone = 'वैध 10 अंकों का फोन नंबर दर्ज करें';
-    }
-
-    if (!formData.address.trim()) {
-      newErrors.address = 'पता आवश्यक है';
-    }
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    if (validateForm()) {
-      // Handle form submission
-      alert('ऑर्डर सफलतापूर्वक भेजा गया! हमारा प्रतिनिधि जल्द ही संपर्क करेगा।');
-      // Reset form
-      setFormData({ name: '', phone: '', address: '' });
-    }
+    alert('ऑर्डर सफलतापूर्वक भेजा गया! हमारा प्रतिनिधि जल्द ही संपर्क करेगा।');
+    setFormData({ name: '', phone: '', address: '' });
   };
 
   return (
-    <section id="order" className="py-16 md:py-20 bg-gradient-to-br from-blue-900 to-purple-900 text-white relative overflow-hidden">
-      {/* Animated background */}
-      <div className="absolute inset-0">
-        <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-blue-600/20 to-purple-600/20 animate-gradient-x"></div>
-      </div>
-      
+    <section id="order" className="bg-white min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Urgency Header */}
-        <div className="text-center mb-8">
-          <div className="inline-block bg-red-600 text-white px-6 py-3 rounded-full font-bold text-lg mb-4 animate-pulse">
-            🔥 सीमित समय ऑफर - केवल 24 घंटे बचे!
+        {/* Main Content Section */}
+        <div className="grid lg:grid-cols-2 gap-12 items-start py-8 lg:py-16">
+          
+          {/* Left Content */}
+          <div className="space-y-8">
+            {/* Product Section */}
+            <div className="flex flex-col md:flex-row items-start gap-6">
+              {/* Product Image - Large and prominent */}
+              <div className="w-48 md:w-64 lg:w-72 flex-shrink-0">
+                <img 
+                  src={productImage} 
+                  alt="Diabosanjivani Product" 
+                  className="w-full h-auto object-contain hover:scale-105 transition-transform duration-300" 
+                />
+              </div>
+
+              {/* Title */}
+              <div className="flex-1 space-y-4">
+                <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-indigo-800 leading-tight">
+                  रक्त शर्करा नियंत्रण के <br />
+                  लिए <span className="text-yellow-500">№1</span>
+                </h2>
+              </div>
+            </div>
+
+            {/* Content Points */}
+            <div className="space-y-6 text-base md:text-lg">
+              <div>
+                <h3 className="font-bold text-indigo-900 mb-3 text-lg md:text-xl">बस प्रयास करें</h3>
+                <p className="text-gray-700 leading-relaxed">
+                  मुझसे अक्सर पूछा जाता है: यदि रक्त में शर्करा का स्तर कम न हो या बढ़ने लगे तो क्या होगा?
+                </p>
+              </div>
+
+              <div>
+                <h3 className="font-bold text-indigo-900 mb-3 text-lg md:text-xl">मैं Diabosanjivani की अनुशंसा करता हूं</h3>
+                <p className="text-gray-700 leading-relaxed">
+                  जिसने हजारों लोगों को उनके शर्करा स्तर को सुरक्षित रूप से कम करने और उनके चयापचय में सुधार करने में मदद की है। तेज़, आसान, घर पर।
+                </p>
+              </div>
+
+              <div>
+                <h3 className="font-bold text-indigo-900 mb-3 text-lg md:text-xl">प्रभावी परिणाम</h3>
+                <p className="text-gray-700 leading-relaxed">
+                  शुगर में सहज कमी के अलावा, यह उपाय अग्न्याशय को सहायता प्रदान करता है, रक्त वाहिकाओं को मजबूत करने में मदद करता है।
+                </p>
+              </div>
+
+              <div>
+                <h3 className="font-bold text-indigo-900 mb-3 text-lg md:text-xl">पूर्ण जीवन</h3>
+                <p className="text-gray-700 leading-relaxed">
+                  Diabosanjivani आज़माएं और देखें कि यह कितना प्रभावी है। यह आपका समर्थन हो सकता है!
+                </p>
+              </div>
+
+              <div className="pt-6 border-t border-gray-200">
+                <p className="font-bold text-xl md:text-2xl text-indigo-900">Raju Mahmood Khurana,</p>
+                <p className="text-gray-600 text-lg">एंडोक्रिनोलॉजी में विशेषज्ञ</p>
+              </div>
+            </div>
           </div>
-          <div className="flex justify-center items-center gap-4 text-yellow-400">
-            <div className="text-center">
-              <div className="text-2xl font-bold animate-bounce">23</div>
-              <div className="text-xs">घंटे</div>
-            </div>
-            <div className="text-xl animate-pulse">:</div>
-            <div className="text-center">
-              <div className="text-2xl font-bold animate-bounce animation-delay-200">45</div>
-              <div className="text-xs">मिनट</div>
-            </div>
-            <div className="text-xl animate-pulse">:</div>
-            <div className="text-center">
-              <div className="text-2xl font-bold animate-bounce animation-delay-400">12</div>
-              <div className="text-xs">सेकंड</div>
+
+          {/* Right - Doctor Image */}
+          <div className="flex justify-center lg:justify-end">
+            <div className="w-full max-w-md lg:max-w-lg">
+              <img 
+                src={Baba} 
+                alt="Doctor Raju Mahmood Khurana" 
+                className="w-full h-auto object-contain hover:scale-105 transition-transform duration-300" 
+              />
             </div>
           </div>
         </div>
-        
-        <div className="grid lg:grid-cols-2 gap-8 items-center">
-          {/* Doctor Section */}
-          <div className="relative z-10">
-            <div className="bg-white/10 backdrop-blur-sm rounded-3xl p-8 md:p-10 hover:bg-white/15 transition-all duration-500 animate-fade-in-left">
-              <div className="text-center mb-8">
-              <div className="w-20 h-29 md:w-20 md:h-20 rounded-full flex items-center justify-center mx-auto mb-4 animate-pulse-slow hover:animate-spin-slow transition-all duration-500 overflow-hidden">
-                      <img 
-                         src={OwnerImage} 
-                         alt="Diabosanjivani Product" 
-                       className="w-full h-full object-cover rounded-full hover:scale-105 transition-transform duration-500" 
-                       />
-                     </div>
-                <h3 className="text-2xl font-bold mb-2 animate-fade-in">Dr. Raju Mahmood Khurana</h3>
-                <p className="text-blue-200">एंडोक्रिनोलॉजी में विशेषज्ञ</p>
-              </div>
 
-              <div className="space-y-6 text-lg">
-                <div className="bg-yellow-400 text-black p-4 rounded-xl font-semibold animate-pulse">
-                  रक्त शर्करा नियंत्रण के लिए №1
-                </div>
-
-                <div className="space-y-4">
-                  <p className="font-semibold text-xl animate-fade-in-up">1) बस प्रयास करें</p>
-                  <p>मुझसे अक्सर पूछा जाता है: यदि रक्त में शर्करा का स्तर कम न हो या बढ़ने लगे तो क्या होगा?</p>
-                  
-                  <p className="font-semibold text-xl animate-fade-in-up animation-delay-200">2) मैं Diabosanjivani की अनुशंसा करता हूं</p>
-                  <p>जिसने हजारों लोगों को उनके शर्करा स्तर को सुरक्षित रूप से कम करने और उनके चयापचय में सुधार करने में मदद की है। तेज़, आसान, घर पर।</p>
-                  
-                  <p className="font-semibold text-xl animate-fade-in-up animation-delay-400">3) प्रभावी परिणाम</p>
-                  <p>शुगर में सहज कमी के अलावा, यह उपाय अग्न्याशय को सहायता प्रदान करता है, रक्त वाहिकाओं को मजबूत करने में मदद करता है।</p>
-                  
-                  <p className="font-semibold text-xl animate-fade-in-up animation-delay-600">4) पूर्ण जीवन</p>
-                  <p>Diabosanjivani आज़माएं और देखें कि यह कितना प्रभावी है। यह आपका समर्थन हो सकता है!</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Order Form */}
-          <div className="relative z-10">
-            <div className="bg-white text-gray-900 rounded-3xl p-8 md:p-10 shadow-2xl hover:shadow-3xl transition-all duration-500 animate-fade-in-right">
-              <div className="text-center mb-8">
-                <div className="bg-red-100 text-red-800 px-4 py-2 rounded-full inline-block font-bold mb-4 animate-pulse">
-                  🚨 अंतिम मौका - स्टॉक सीमित!
-                </div>
-                <div className="flex items-center justify-center gap-4 mb-4">
-                  <div className="text-4xl line-through text-red-500 animate-pulse">₹11,857</div>
-                  <div className="text-5xl font-bold text-green-600 animate-bounce-slow">₹1,499</div>
-                </div>
-                <div className="bg-red-500 text-white px-4 py-2 rounded-full inline-block font-bold animate-pulse">
+        {/* Form Section - Bottom */}
+        <div className="pb-8">
+          <div className="bg-gradient-to-r from-indigo-800 to-indigo-900 rounded-2xl p-6 md:p-8 shadow-2xl">
+            <div className="flex flex-col lg:flex-row gap-6 items-center">
+              
+              {/* Price Section */}
+              <div className="text-center lg:text-left lg:flex-shrink-0">
+                <div className="text-4xl md:text-5xl font-bold text-yellow-400 mb-1">1499 ₹</div>
+                <div className="text-lg text-red-400 font-semibold bg-red-100 bg-opacity-20 px-3 py-1 rounded-full inline-block">
                   79% छूट
                 </div>
               </div>
-
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">
-                    पूरा नाम *
-                  </label>
-                  <div className="relative">
-                    <User className="absolute left-3 top-3 text-gray-400" size={20} />
-                    <input
-                      type="text"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      className={`w-full pl-12 pr-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300 hover:shadow-md ${
-                        errors.name ? 'border-red-500' : 'border-gray-300'
-                      }`}
-                      placeholder="अपना पूरा नाम दर्ज करें"
-                    />
-                  </div>
-                  {errors.name && <p className="text-red-500 text-sm mt-1">{errors.name}</p>}
+              
+              {/* Form */}
+              <div className="flex-1 w-full">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                  <input
+                    type="text"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    placeholder="आप का नाम"
+                    className="px-4 py-3 md:py-4 rounded-full text-gray-900 placeholder-gray-500 font-medium shadow-lg focus:ring-4 focus:ring-yellow-300 focus:outline-none transition-all"
+                    required
+                  />
+                  <input
+                    type="tel"
+                    name="phone"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    placeholder="आपका फोन नंबर"
+                    className="px-4 py-3 md:py-4 rounded-full text-gray-900 placeholder-gray-500 font-medium shadow-lg focus:ring-4 focus:ring-yellow-300 focus:outline-none transition-all"
+                    required
+                  />
+                  <input
+                    type="text"
+                    name="address"
+                    value={formData.address}
+                    onChange={handleChange}
+                    placeholder="पूरा पता"
+                    className="px-4 py-3 md:py-4 rounded-full text-gray-900 placeholder-gray-500 font-medium shadow-lg focus:ring-4 focus:ring-yellow-300 focus:outline-none transition-all md:col-span-2 lg:col-span-1"
+                    required
+                  />
+                  <button
+                    type="submit"
+                    onClick={handleSubmit}
+                    className="bg-gradient-to-r from-red-600 to-red-700 text-white px-6 py-3 md:py-4 rounded-full font-bold text-lg hover:from-red-700 hover:to-red-800 transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:-translate-y-1 md:col-span-2 lg:col-span-1"
+                  >
+                    अब ऑर्डर दें →
+                  </button>
                 </div>
-
-                <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">
-                    फोन नंबर *
-                  </label>
-                  <div className="relative">
-                    <Phone className="absolute left-3 top-3 text-gray-400" size={20} />
-                    <input
-                      type="tel"
-                      name="phone"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      className={`w-full pl-12 pr-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-300 hover:shadow-md ${
-                        errors.phone ? 'border-red-500' : 'border-gray-300'
-                      }`}
-                      placeholder="+91 98765 43210"
-                    />
-                  </div>
-                  {errors.phone && <p className="text-red-500 text-sm mt-1">{errors.phone}</p>}
-                </div>
-
-                <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">
-                    पूरा पता *
-                  </label>
-                  <div className="relative">
-                    <MapPin className="absolute left-3 top-3 text-gray-400" size={20} />
-                    <textarea
-                      name="address"
-                      value={formData.address}
-                      onChange={handleChange}
-                      rows={3}
-                      className={`w-full pl-12 pr-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-none transition-all duration-300 hover:shadow-md ${
-                        errors.address ? 'border-red-500' : 'border-gray-300'
-                      }`}
-                      placeholder="घर का पता, शहर, राज्य, पिन कोड"
-                    />
-                  </div>
-                  {errors.address && <p className="text-red-500 text-sm mt-1">{errors.address}</p>}
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full bg-gradient-to-r from-red-600 to-red-700 text-white py-4 rounded-lg font-bold text-lg hover:from-red-700 hover:to-red-800 transition-all duration-300 flex items-center justify-center gap-3 shadow-lg hover:shadow-xl transform hover:scale-105 animate-pulse-slow relative overflow-hidden"
-                >
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-20 transform -skew-x-12 translate-x-[-100%] hover:translate-x-[200%] transition-transform duration-1000"></div>
-                  <ShoppingCart size={24} />
-                  अब ऑर्डर दें
-                </button>
-
-                <p className="text-sm text-gray-600 text-center">
-                  * सभी फील्ड आवश्यक हैं। हम आपकी जानकारी को सुरक्षित रखते हैं।
-                </p>
-              </form>
+              </div>
             </div>
           </div>
         </div>
